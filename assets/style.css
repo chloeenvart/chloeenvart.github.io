@@ -248,3 +248,8 @@ img { display: block; max-width: 100%; }
 #work.roomy .sub { margin-top: 120px; margin-bottom: 22px; }
 #work.roomy .video + .sub { margin-top: 96px; }
 #work.roomy .gallery:not(.grid) img { border-radius: 6px; }
+
+/* Slider with all thumbnails visible (wrapped rows) */
+.slider.wrap .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; overflow: visible; padding-bottom: 0; }
+.slider.wrap .th { width: auto; }
+@media (max-width: 640px) { .slider.wrap .thumbs { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); } }

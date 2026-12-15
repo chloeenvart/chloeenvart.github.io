@@ -107,14 +107,14 @@
         : `<img loading="lazy" src="${window.imgUrl(id, w.full ? 0 : 1800)}" data-full="${window.imgUrl(id)}" alt="${(w.title || '').replace(/<br>/g, ' ')}">`).join('')}</div>`;
     const vtiles = vs => vs.map(v => `<button class="vtile" data-src="${v.src}" data-poster="${v.poster}" aria-label="Play ${v.title}"><img loading="lazy" src="${window.imgUrl(v.poster, 900)}" alt="${v.title}"><span class="play"></span><span class="vt">${v.title}</span></button>`).join('');
     const vgrid = vs => `<div class="vgrid">${vtiles(vs)}</div>`;
-    const slider = (list, vids) => {
+    const slider = (list, vids, wrap) => {
       const alt = (w.title || '').replace(/<br>/g, ' ');
       const items = (vids || []).map(v => ({ v: 1, src: v.src, poster: v.poster, title: v.title })).concat(list.map(id => ({ v: 0, id })));
       const first = items[0];
       const thumbs = items.map((it, k) => it.v
         ? `<button class="th vid${k ? '' : ' on'}" data-src="${it.src}" data-poster="${window.imgUrl(it.poster, 1600)}" aria-label="Play ${it.title}"><img loading="lazy" src="${window.imgUrl(it.poster, 320)}" alt=""><span class="tplay"></span></button>`
         : `<button class="th${k ? '' : ' on'}" data-full="${window.imgUrl(it.id)}" aria-label="Image ${k + 1}"><img loading="lazy" src="${window.imgUrl(it.id, 320)}" alt=""></button>`).join('');
-      return `<div class="slider${items.length < 2 ? ' one' : ''}"><div class="stage">` +
+      return `<div class="slider${items.length < 2 ? ' one' : ''}${wrap ? ' wrap' : ''}"><div class="stage">` +
         `<img src="${first.v ? '' : window.imgUrl(first.id)}" alt="${alt}"${first.v ? ' hidden' : ''}>` +
         `<video controls playsinline preload="none"${first.v ? ` poster="${window.imgUrl(first.poster, 1600)}" src="${first.src}"` : ' hidden'}></video>` +
         `<span class="vcap"${first.v ? '' : ' hidden'}>${first.v ? first.title : ''}</span>` +
@@ -136,7 +136,7 @@
       ${w.video ? `<div class="video${w.videoNarrow ? ' narrow' : ''}"><iframe src="https://www.youtube-nocookie.com/embed/${w.video}?rel=0" title="${w.title} PV" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>` : ''}
       ${w.embed ? `<div class="video"><iframe src="${w.embed}" title="${w.title} 3D viewer" loading="lazy" scrolling="no" allow="fullscreen" allowfullscreen></iframe></div>` : ''}
       ${w.videos ? (w.sections ? `<h3 class="sub">${w.sections[0].title}</h3>` : '') + (w.slider ? '' : vgrid(w.videos)) : ''}
-      ${w.sections ? w.sections.map((s, n) => `${n ? `<h3 class="sub">${s.title}</h3>` : ''}${w.slider ? (() => { const vs = (n === 0 && w.videos ? w.videos : []).concat(s.videos || []); return vs.length + s.images.length < 2 ? gal(s.images, 'single') : slider(s.images, vs); })() : s.row ? `<div class="gallery grid fit row">${vtiles(s.videos || [])}${s.images.map(tile).join('')}</div>` : (s.videos ? vgrid(s.videos) : '') + (n === 0 && !s.fit ? gal(s.images, 'grid' + (s.plain ? ' plain' : '') + (s.cols4 ? ' c4' : '')) : gal(s.images, 'grid fit' + (s.r169 ? ' r169' : '')))}`).join('') : gal(w.images)}
+      ${w.sections ? w.sections.map((s, n) => `${n ? `<h3 class="sub">${s.title}</h3>` : ''}${w.slider ? (() => { const vs = (n === 0 && w.videos ? w.videos : []).concat(s.videos || []); return vs.length + s.images.length < 2 ? gal(s.images, 'single') : slider(s.images, vs, s.wrap); })() : s.row ? `<div class="gallery grid fit row">${vtiles(s.videos || [])}${s.images.map(tile).join('')}</div>` : (s.videos ? vgrid(s.videos) : '') + (n === 0 && !s.fit ? gal(s.images, 'grid' + (s.plain ? ' plain' : '') + (s.cols4 ? ' c4' : '')) : gal(s.images, 'grid fit' + (s.r169 ? ' r169' : '')))}`).join('') : gal(w.images)}
       ${w.bottomVideo ? `<div class="video bottom"><iframe src="https://www.youtube-nocookie.com/embed/${w.bottomVideo}?rel=0" title="${(w.title || '').replace(/<br>/g, ' ')} video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>` : ''}
       ${w.textures ? `<h3 class="sub">Textures</h3>${gal(w.textures, 'tex')}` : ''}
       ${w.extra ? `<h3 class="sub">${w.extraTitle}</h3>${gal(w.extra, 'tex')}` : ''}

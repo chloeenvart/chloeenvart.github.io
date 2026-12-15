@@ -33,9 +33,9 @@ window.PORTFOLIO = {
       badge: 'CLOSED BETA',
       video: '_ehprS3gE3M',
       videos: [
-        { src: 'https://video.wixstatic.com/video/5c9cb1_c349ad1ec90348f9af41220138cffa98/file', poster: '80c26e2c94e5411fbbebac6c09059c23~mv2.jpg', title: 'Prologue – Burning Ru Forest' },
         { src: 'https://video.wixstatic.com/video/5c9cb1_7b8412dd1ff74beea0ab6e9f65e7171b/file', poster: '6ecceb440d0741a48306e14eff07e761~mv2.jpg', title: 'Labyrinthos Corridor 1' },
         { src: 'https://video.wixstatic.com/video/5c9cb1_cf062b1a7a114fbebd0b446b8f18beeb/file', poster: 'dea2c90055464c498d48a37eb6d0ee79~mv2.jpg', title: 'Labyrinthos Corridor 2' },
+        { src: 'https://video.wixstatic.com/video/5c9cb1_c349ad1ec90348f9af41220138cffa98/file', poster: '80c26e2c94e5411fbbebac6c09059c23~mv2.jpg', title: 'Prologue – Burning Ru Forest' },
         { src: 'https://video.wixstatic.com/video/5c9cb1_e91b522191b248f6b20aa04be1f79ae2/file', poster: '3514a1e6f7f140f790b164c474c56cfb~mv2.jpg', title: 'Grossum Forest – Day' },
         { src: 'https://video.wixstatic.com/video/5c9cb1_3872f2e93c1c441e94469a836a780bb9/file', poster: 'a027c32e8638411d938e2912dbf7b6a8~mv2.jpg', title: 'Grossum Forest – Evening' },
         { src: 'https://video.wixstatic.com/video/5c9cb1_b0cc04530f654fb8bfb93f1a4fa5304c/file', poster: '3d3d32094541442c960d43d3da180d83~mv2.jpg', title: 'Grossum Forest – Night' },
@@ -48,6 +48,7 @@ window.PORTFOLIO = {
       sections: [
         {
           title: 'Level Art',
+          wrap: true,
           images: [
             'cf294745e5a44917aab680ce64d63540~mv2.jpg',
             '61cb0049a2d5426ab84700d5e45b8a58~mv2.jpg',
