@@ -196,7 +196,7 @@
       const imgThs = ths.filter(t => !t.classList.contains('vid'));
       const imgList = imgThs.map(t => t.dataset.full);
       let i = 0;
-      const go = k => {
+      const go = (k, play) => {
         i = (k + ths.length) % ths.length;
         const t = ths[i];
         if (t.classList.contains('vid')) {
@@ -205,6 +205,7 @@
           cap.hidden = false;
           cap.textContent = t.getAttribute('aria-label').replace(/^Play /, '');
           if (vd.getAttribute('src') !== t.dataset.src) { vd.pause(); vd.poster = t.dataset.poster; vd.src = t.dataset.src; }
+          if (play) vd.play().catch(() => {});
         } else {
           vd.pause();
           vd.hidden = true;
@@ -218,9 +219,10 @@
         ct.textContent = (i + 1) + ' / ' + ths.length;
         strip.scrollTo({ left: t.offsetLeft - strip.clientWidth / 2 + t.clientWidth / 2, behavior: 'smooth' });
       };
-      sl.querySelector('.sl.l').onclick = () => go(i - 1);
-      sl.querySelector('.sl.r').onclick = () => go(i + 1);
-      ths.forEach((t, j) => t.onclick = () => go(j));
+      sl.querySelector('.sl.l').onclick = () => go(i - 1, true);
+      sl.querySelector('.sl.r').onclick = () => go(i + 1, true);
+      vd.addEventListener('click', () => { if (vd.paused) vd.play().catch(() => {}); });
+      ths.forEach((t, j) => t.onclick = () => go(j, true));
       im.onclick = () => open(imgList, Math.max(0, imgThs.indexOf(ths[i])));
       let x0 = null;
       im.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
