@@ -5,7 +5,7 @@ window.PORTFOLIO = {
   projects: [
     {
       slug: 'forsaken-kingdom',
-      heroImg: 'https://static.wixstatic.com/media/5c9cb1_52a2bbc3cfc84681947a78ca5b3720bc~mv2.jpg/v1/crop/x_0,y_0,w_3200,h_1515/fill/w_2400,h_1136,al_c,q_90,enc_auto/img.jpg',
+      heroImg: 'https://static.wixstatic.com/media/5c9cb1_e7383a463c214cc588fcdee82ae59fb0~mv2.jpg/v1/crop/x_0,y_0,w_3200,h_1515/fill/w_2400,h_1136,al_c,q_90,enc_auto/img.jpg',
       bottomVideo: 'm-C20pyrvjk',
       title: 'Warcraft III: Reforged<br>Forsaken Kingdom',
       studio: 'Blizzard Entertainment',
