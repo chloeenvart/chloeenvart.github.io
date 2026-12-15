@@ -193,6 +193,8 @@
       const cap = sl.querySelector('.vcap');
       const ct = sl.querySelector('.count');
       const strip = sl.querySelector('.thumbs');
+      const stage = sl.querySelector('.stage');
+      stage.classList.toggle('isvid', !!ths[0] && ths[0].classList.contains('vid'));
       const imgThs = ths.filter(t => !t.classList.contains('vid'));
       const imgList = imgThs.map(t => t.dataset.full);
       let i = 0;
@@ -215,6 +217,7 @@
           const nx = ths[(i + 1) % ths.length];
           if (nx && nx.dataset.full) { const pre = new Image(); pre.src = nx.dataset.full; }
         }
+        stage.classList.toggle('isvid', t.classList.contains('vid'));
         ths.forEach((x, j) => x.classList.toggle('on', j === i));
         ct.textContent = (i + 1) + ' / ' + ths.length;
         strip.scrollTo({ left: t.offsetLeft - strip.clientWidth / 2 + t.clientWidth / 2, behavior: 'smooth' });
