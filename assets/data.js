@@ -284,7 +284,7 @@ window.PORTFOLIO = {
       group: '2d',
       title: 'Digital Painting & Studies',
       meta: 'Material Studies · Textures · Concept',
-      cover: 'fb9b50127e004df08d53273d4be87217~mv2_d_1355_1385_s_2.png',
+      cover: '357d18615f504f28bd160bd2776653d7~mv2_d_1648_1357_s_2.png',
       sections: [{ title: 'Gallery', fit: true, images: [
         'fb9b50127e004df08d53273d4be87217~mv2_d_1355_1385_s_2.png', '78f7ec9e9312430088a87de4d9e130ed~mv2_d_1329_1362_s_2.png',
         '357d18615f504f28bd160bd2776653d7~mv2_d_1648_1357_s_2.png', '4a50f5fb52a84f0d900e7cfc95f13754~mv2.png',
