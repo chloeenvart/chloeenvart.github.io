@@ -101,6 +101,7 @@ window.PORTFOLIO = {
         {
           title: 'Outsourcing Feedback',
           images: [
+            'assets/img/terbis-outsourcing-feedback-en.jpg',
             '2ed943e32de44142bd098c03e6652a64~mv2.jpg'
           ]
         }
@@ -310,6 +311,7 @@ window.PORTFOLIO = {
 };
 
 window.imgUrl = (id, w) => {
+  if (/^(assets\/|https?:)/.test(id)) return id;
   const full = /^[0-9a-f]{6}_/.test(id) ? 'https://static.wixstatic.com/media/' + id : M + id;
   if (!w) return full;
   const ext = id.endsWith('.jpg') ? 'jpg' : 'png';
