@@ -272,3 +272,5 @@ img { display: block; max-width: 100%; }
 .slider .stage.isvid .sl::after { top: calc(50% + 30px); }
 .slider .count { z-index: 3; }
 @media (max-width: 640px) { .slider .sl { width: 30px; height: auto; } .slider .sl::after { font-size: 26px; } }
+.slider .sl::before { display: none; }
+.slider .sl::after { text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6); }
