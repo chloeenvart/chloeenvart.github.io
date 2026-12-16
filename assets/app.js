@@ -38,7 +38,7 @@
   footer.className = 'site-footer';
   footer.innerHTML = `
     <div class="links">
-      <a href="mailto:sooy0623@gmail.com">Email</a>
+      <a href="mailto:chloeenvart@gmail.com">Email</a>
       <a href="https://www.linkedin.com/in/chloing" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://twitter.com/artchloing" target="_blank" rel="noopener">Twitter</a>
       <a href="https://www.facebook.com/chloe.kim.946" target="_blank" rel="noopener">Facebook</a>
