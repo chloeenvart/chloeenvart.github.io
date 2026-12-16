@@ -13,11 +13,11 @@ window.PORTFOLIO = {
       shipped: true,
       full: true,
       summary: 'Created environment prop assets: architecture, furniture, and dungeon set pieces.',
-      cover: '52a2bbc3cfc84681947a78ca5b3720bc~mv2.jpg',
-      thumb: '52a2bbc3cfc84681947a78ca5b3720bc~mv2.jpg',
+      cover: 'assets/img/forsaken-5.jpg',
+      thumb: 'assets/img/forsaken-5-thumb.jpg',
       images: [
-        '52a2bbc3cfc84681947a78ca5b3720bc~mv2.jpg',
-        '9fa902e3ce4a4530a6fa292bfc8701d7~mv2.jpg',
+        'assets/img/forsaken-5.jpg',
+        'assets/img/forsaken-4.jpg',
         'e7383a463c214cc588fcdee82ae59fb0~mv2.jpg',
         'a0fc674b413f4ff6a695465c0cbaa1e5~mv2.jpg',
         '309cdafdf79c487da5165491ec9c088a~mv2.jpg'
